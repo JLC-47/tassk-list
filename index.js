@@ -1,43 +1,48 @@
-let tasks = document.getElementById("task");
-let options = document.getElementById("options");
+let title = document.getElementById("title");
+let text = document.getElementById("text")
 let button = document.getElementById("add");
 
 //   función que realiza un evento al hacer click
 button.addEventListener("click", () => {
     // esta función evita que la información se agrege vacia
-    const task_values = tasks.value;
-    if (task_values === "") return;
+    const title_values = title.value;
+    if (title_values === "") return;
 
-    const div = document.createElement("div");
-    const task_value = tasks.value; // Se obtine el valor de task
-    div.classList.add("task");
+    const cards = document.createElement("div");
+    cards.classList.add("card");
+    const h3 = document.createElement("h3");
+    h3.textContent = title.value;
+    const p = document.createElement("p");
+    p.textContent = text.value;
+
+    // poner la tarea en importante
+    const estrella = document.createElement("span");
+    estrella.textContent = "⭐";
+    estrella.classList.add = ("icono");
+    estrella.addEventListener("click", () => {
+        estrella.classList.toggle("activo")
+    } );
+
+    const borrar = document.createElement("button");
+    borrar.textContent = "🗑️";
+    borrar.classList.add("borrador");
+    borrar.addEventListener("click", () => {
+        cards.remove();
+    })
+
+    cards.appendChild(estrella);
+    cards.appendChild(h3);
+    cards.appendChild(p);
+    cards.appendChild(borrar);
 
     // Se agrega el contenido al body del html
-    const task_progres = document.getElementById("body");
-    task_progres.appendChild(div);
-    div.textContent = task_value;   // Se agrega el texto al body
+    const container = document.getElementById("body");
+    container.appendChild(cards);
 
-    const alert = document.getElementById("alert");
-    //Se le añade un estado a la tarea agragada "Por empezar, En progreso y Finalizado"
-    const option = options.value;
-    //creamos un contenedor para guardar la informacion en columnas diferentes
-    let container;
     
-    // Esta función es para verificar en que estado esta el selector
-    if (option === "to-do") {
-        div.classList.add("to-do");
-        // guardamos el valor obtenido en las columnas creadas
-        container = document.getElementById("to-do");
-    } else if (option === "in-progress") {
-        div.classList.add("in-progress");
-        container = document.getElementById("in-progress");
-    } else {
-        div.classList.add("done")
-        container = document.getElementById("done");
-    }
-    container.appendChild(div);
-    
-    alert.remove();
+
+    title.value = "";
+    text.value = "";
 
 })
 

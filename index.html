@@ -15,37 +15,15 @@
         </div>
         <div class="header">
             <!-- Este es el input para poder escribir la tarea que  se quiere registrar -->
-            <input type="text" id="task" placeholder="Escriba una tarea" required>
-            <!-- Selección de estado de la tarea -->
-            <select name="selector" id="options">
-                <option value="to-do">Por empezar</option>
-                <option value="in-progress">En proceso</option>
-                <option value="done">Finalizado</option>
-            </select>
+            <input type="text" id="title" placeholder="Titulo de la nota" required>
+            <input type="text" id="text" placeholder="Escribe tu nota" required class="subTitulo">
             <button id="add">Agregar</button> <!-- Botón para agregar tareas-->
         </div>
+        
+        <section class="" id="body"></section>
 
     </div>
-    <section class="" id="body">
-         <div class="columna">
-            <h3>Por Empezar</h3>
-            <div id="to-do" class="tareas"></div>
-            <p id="alert">Sin agregar tareas</p>
-        </div>
-
-        <div class="columna">
-            <h3>En progreso</h3>
-            <div id="in-progress" class="tareas"></div>
-            <p id="alert">Sin agregar tareas</p>
-        </div>
-
-        <div class="columna">
-            <h3>Finalizado</h3>
-            <div id="done" class="tareas"></div>
-            <p id="alert">Sin agregar tareas</p>
-        </div>
-        
-    </section>
+    
     <script src="./index.js"></script>
 </body>
 
